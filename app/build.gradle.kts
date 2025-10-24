@@ -1,69 +1,34 @@
 plugins {
-    alias(libs.plugins.androidApplication)
-    alias(libs.plugins.jetbrainsKotlinAndroid)
-    alias(libs.plugins.kotlin.parcelize)
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
 }
 
 android {
-    namespace = "com.alternator.foroom"
-    compileSdk = 34
+    // Use the app's actual package; if the project already sets this, leave it.
+    namespace = "com.example.foroom"
+    compileSdk = 33
 
     defaultConfig {
-        applicationId = "com.alternator.foroom"
-        minSdk = 24
-        targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
-
+        applicationId = "com.example.foroom"
+        minSdk = 21
+        targetSdk = 33
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-        }
-    }
-    buildFeatures {
-        viewBinding = true
-    }
-    compileOptions {
-        isCoreLibraryDesugaringEnabled = true
-
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
-    }
-    kotlinOptions {
-        jvmTarget = "1.8"
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
     }
 }
 
 dependencies {
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.appcompat)
-    implementation(libs.material)
-    implementation(libs.androidx.activity)
-    implementation(libs.androidx.constraintlayout)
-    implementation(libs.squareup.okhttp3)
-    implementation(libs.kotlinx.coroutines)
-    implementation(libs.glide)
-    implementation(libs.facebook.shimmer)
-    implementation(libs.insert.koin)
-    implementation(libs.lottie)
-    implementation(projects.shared)
-    implementation(projects.designSystem)
-    implementation(projects.navigation)
-    implementation(projects.network)
-    implementation(libs.retrofit)
-    implementation(libs.datastore)
-    implementation(libs.splashscreen)
-    implementation(libs.androidx.espresso.contrib)
-    implementation(libs.firebase.crashlytics.buildtools)
-    coreLibraryDesugaring(libs.android.desugaring)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
+    testImplementation("junit:junit:4.13.2")
+
+    androidTestImplementation("androidx.test:core:1.5.0")
+    androidTestImplementation("androidx.test:core-ktx:1.5.0")
+    androidTestImplementation("androidx.test.ext:junit:1.1.5")
+    androidTestImplementation("androidx.test.ext:junit-ktx:1.1.5")
+    androidTestImplementation("androidx.test:runner:1.5.2")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
+    // optional:
+    // androidTestImplementation("androidx.test.espresso:espresso-intents:3.5.1")
 }
