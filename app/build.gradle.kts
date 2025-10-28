@@ -4,7 +4,6 @@ plugins {
 }
 
 android {
-    // Use the app's actual package; if the project already sets this, leave it.
     namespace = "com.example.foroom"
     compileSdk = 33
 
