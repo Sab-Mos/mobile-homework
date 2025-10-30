@@ -16,6 +16,7 @@ android {
 
     testOptions {
         unitTests.isIncludeAndroidResources = true
+        animationsDisabled = true
     }
 }
 
@@ -27,7 +28,10 @@ dependencies {
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.ext:junit-ktx:1.1.5")
     androidTestImplementation("androidx.test:runner:1.5.2")
+    androidTestImplementation("androidx.test:rules:1.5.0")
+
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
-    // optional:
-    // androidTestImplementation("androidx.test.espresso:espresso-intents:3.5.1")
+    androidTestImplementation("androidx.test.espresso:espresso-intents:3.5.1")
+    // For RecyclerViewActions (scrollTo / actionOnItem)
+    androidTestImplementation("androidx.test.espresso:espresso-contrib:3.5.1")
 }

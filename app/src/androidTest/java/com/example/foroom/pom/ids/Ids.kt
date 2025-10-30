@@ -2,6 +2,7 @@ package com.example.foroom.pom.ids
 import com.example.foroom.R
 
 object Ids {
+    // (old ones you already have)
     val etEmail = R.id.etEmail
     val etPassword = R.id.etPassword
     val btnLogin = R.id.btnLogin
@@ -20,4 +21,10 @@ object Ids {
     val etMessage = R.id.etMessage
     val btnSend = R.id.btnSend
     val rvChats = R.id.rvChats
+
+    val rvChatList = R.id.rvChatList
+    val tvChatTitle = R.id.tvChatTitle
+    val rvChatThread = R.id.rvChatThread
+    val etChatMessage = R.id.etChatMessage
+    val btnChatSend = R.id.btnChatSend
 }
